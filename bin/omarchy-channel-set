@@ -20,6 +20,13 @@ else
   channel="$1"
 fi
 
+# update-wait: this machine takes new versions a day late. Switching channels or reinstalling would
+# replace that setup and upgrade at once, so stop here and say how to turn it off.
+if [[ -e /etc/update-wait ]]; then
+  cat /etc/update-wait
+  exit 1
+fi
+
 case "$channel" in
 "stable") omarchy-branch-set "master" && omarchy-refresh-pacman "stable" ;;
 "rc") omarchy-branch-set "rc" && omarchy-refresh-pacman "rc" ;;
